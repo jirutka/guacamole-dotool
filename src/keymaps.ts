@@ -84,6 +84,15 @@ const PrintableKeysyms = codePointsMap([
   ' ',
 ] as const) satisfies Keysyms
 
+/** Uppercase letters in the US keymap mapped to their code point. */
+// Source: https://www.x.org/releases/X11R7.7/doc/xproto/x11protocol.html#keysym_encoding
+// prettier-ignore
+const UppercaseKeysyms = codePointsMap([
+  'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P',
+  'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L',
+  'Z', 'X', 'C', 'V', 'B', 'N', 'M',
+] as const) satisfies Keysyms
+
 /**
  * Mapping of printable characters that are typed with Shift key (on US keymap)
  * to a sequence of keysym codes (Shift and the corresponding key).
@@ -104,43 +113,43 @@ const PrintableShiftedKeysyms = shifted(ModifierKeysyms.Shift, {
   '_': '-',
   '+': '=',
 
-  'Q': 'q',
-  'W': 'w',
-  'E': 'e',
-  'R': 'r',
-  'T': 't',
-  'Y': 'y',
-  'U': 'u',
-  'I': 'i',
-  'O': 'o',
-  'P': 'p',
+  'Q': 'Q',
+  'W': 'W',
+  'E': 'E',
+  'R': 'R',
+  'T': 'T',
+  'Y': 'Y',
+  'U': 'U',
+  'I': 'I',
+  'O': 'O',
+  'P': 'P',
   '{': '[',
   '}': ']',
 
-  'A': 'a',
-  'S': 's',
-  'D': 'd',
-  'F': 'f',
-  'G': 'g',
-  'H': 'h',
-  'J': 'j',
-  'K': 'k',
-  'L': 'l',
+  'A': 'A',
+  'S': 'S',
+  'D': 'D',
+  'F': 'F',
+  'G': 'G',
+  'H': 'H',
+  'J': 'J',
+  'K': 'K',
+  'L': 'L',
   ':': ';',
   '"': "'",
   '|': '\\',
 
-  'Z': 'z',
-  'X': 'x',
-  'C': 'c',
-  'V': 'v',
-  'B': 'b',
-  'N': 'n',
-  'M': 'm',
+  'Z': 'Z',
+  'X': 'X',
+  'C': 'C',
+  'V': 'V',
+  'B': 'B',
+  'N': 'N',
+  'M': 'M',
   '<': ',',
   '>': '.',
   '?': '/',
-}, PrintableKeysyms)
+}, { ...PrintableKeysyms, ...UppercaseKeysyms })
 
 export const ModifierKey = Enum(
   ...(Object.keys(ModifierKeysyms) as Array<keyof typeof ModifierKeysyms>),
